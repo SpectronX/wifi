@@ -37,7 +37,7 @@ while true; do
     "-------------------------------------------------------------"
 
     for i in "${!available[@]}"; do
-        if (i < ${#network_details[@]}); then
+        if ((i < ${#network_details[@]})); then
         read -r signal security <<< "${network_details[i]}"
             printf "%-5s %-25s %-12s %-12s\n" \
             "$((i + 1))" \
