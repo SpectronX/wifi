@@ -4,7 +4,9 @@ get_networks(){
     local getnetworks
 
     getnetworks=$(nmcli -t -f IN-USE,SSID,SIGNAL,SECURITY device wifi list)
-    netdetails=$(awk -F ':' '$2 !== "" {ssid=$2 signal=$3 security=$4
+    netdetails=$(awk -F ':' '$2 != "" { ssid=$2
+                                        signal=$3 + 0
+                                        security=$4
                             if(!(ssid in best) || signal > best[ssid]){
                                 best[ssid] = signal
                                 network_info[ssid] = signal " " security}}
@@ -33,8 +35,7 @@ while true; do
     printf "%-5s %-25s %-12s %-12s\n" \
     "No." "SSID" "SIGNAL" "SECURITY"
 
-    printf '%s\n'
-    "-------------------------------------------------------------"
+    printf '%s\n' "-------------------------------------------------------------"
 
     for i in "${!available[@]}"; do
         if ((i < ${#network_details[@]})); then
@@ -47,11 +48,11 @@ while true; do
         fi
     done
     printf "\n%d) Refresh Networks\n" "$((${#network_details[@]} + 1))"
-    printf "\n%d) Exit\n" "$((${network_details[@]} + 2))"
+    printf "%d) Exit\n" "$((${#network_details[@]} + 2))"
 
     read -rp "Select an option: " selection
 
-    if [[ "$selection" =~ ^[0-9]+$ ]] && (( selection >= 1 && selection <= ${available[@]} )); then
+    if [[ "$selection" =~ ^[0-9]+$ ]] && (( selection >= 1 && selection <= ${#available[@]} )); then
 
         choice="${available[selection-1]}"
 
