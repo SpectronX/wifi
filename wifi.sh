@@ -16,3 +16,11 @@ get_networks(){
     current_ssid=$(awk -F ':' '$1=="*" {print $2}' <<< "$getnetworks")
 }
 
+get_networks
+
+if [[ -z "$networks" ]]; then
+    echo "No Networks Found"
+    exit 1
+fi
+
+
